@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLICK ZAKHRFA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px 14px;background:#080813;color:white;font-family:Arial,sans-serif;text-align:center}
+.app{max-width:520px;margin:auto}
+h1{color:#a78bfa;font-size:34px;letter-spacing:5px}
+.subtitle{color:#aaa;margin-bottom:25px}
+input{width:100%;padding:16px;border:2px solid #8055ff;border-radius:13px;background:#171729;color:white;font-size:18px;text-align:center}
+#results{margin-top:22px}
+.result{background:#171729;border:1px solid #393052;border-radius:12px;padding:13px;margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.result span{flex:1;overflow-wrap:anywhere}
+button{background:#8055ff;color:white;border:0;border-radius:8px;padding:10px 13px;font-weight:bold}
+footer{margin-top:30px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>FLICK ZAKHRFA</h1>
+<p class="subtitle">زخرف اسمك بطريقتك المفضلة ✨</p>
+<input id="name" placeholder="اكتب أي اسم أو نص هنا">
+<div id="results"></div>
+<footer>FLICK ZAKHRFA © 2026</footer>
+</div>
+<script>
+const input=document.getElementById("name");
+const results=document.getElementById("results");
+
+const styles=[
+n=>`꧁༒☬${n}☬༒꧂`,
+n=>`『亗 ${n} 亗』`,
+n=>`★彡[${n}]彡★`,
+n=>`𓆩♡𓆪 ${n} 𓆩♡𓆪`,
+n=>`♛『${n}』♛`,
+n=>`◥꧁${n}꧂◤`,
+n=>`༺ঔৣ${n}ঔৣ༻`,
+n=>`乂『${n}』乂`,
+n=>`☠︎ ${n} ☠︎`,
+n=>`꧁𓊈𒆜${n}𒆜𓊉꧂`,
+n=>`♕ ${n} ♕`,
+n=>`⚡『${n}』⚡`,
+n=>`×͜× ${n} ×͜×`,
+n=>`༒︎${n}༒︎`,
+n=>`𖤍 ${n} 𖤍`,
+n=>`◉『${n}』◉`,
+n=>`♚༒${n}༒♚`,
+n=>`ツ ${n} ツ`,
+n=>`『★』${n}『★』`,
+n=>`꧁ঔৣ☬${n}☬ঔৣ꧂`,
+n=>`♡『${n}』♡`,
+n=>`༄ᶦᶰᵈ᭄${n}`,
+n=>`亗〆${n}〆亗`,
+n=>`꧁༺${n}༻꧂`,
+n=>`⫷${n}⫸`,
+n=>`◤${n}◥`,
+n=>`۝ ${n} ۝`,
+n=>`♜ ${n} ♜`,
+n=>`𓂀 ${n} 𓂀`,
+n=>`༆${n}༆`,
+n=>`『ᎻᎬᎡᎾ』${n}`,
+n=>`꧁༒☠ ${n} ☠༒꧂`,
+n=>`⪻ ${n} ⪼`,
+n=>`✧･ﾟ: ${n} :･ﾟ✧`,
+n=>`◈ ${n} ◈`,
+n=>`༺♛${n}♛༻`,
+n=>`☯ ${n} ☯`,
+n=>`꧁ঔৣ${n}ঔৣ꧂`,
+n=>`『⚔』${n}『⚔』`,
+n=>`✦彡${n}彡✦`
+];
+
+const alphabet={
+a:"𝓪",b:"𝓫",c:"𝓬",d:"𝓭",e:"𝓮",
+f:"𝓯",g:"𝓰",h:"𝓱",i:"𝓲",j:"𝓳",
+k:"𝓴",l:"𝓵",m:"𝓶",n:"𝓷",o:"𝓸",
+p:"𝓹",q:"𝓺",r:"𝓻",s:"𝓼",t:"𝓽",
+u:"𝓾",v:"𝓿",w:"𝔀",x:"𝔁",y:"𝔂",z:"𝔃"
+};
+
+function fancy(text){
+return text.split("").map(c=>alphabet[c.toLowerCase()]||c).join("");
+}
+
+input.addEventListener("input",()=>{
+const name=input.value.trim();
+results.innerHTML="";
+if(!name)return;
+
+const all=[...styles.map(fn=>fn(name)),fancy(name),name.toUpperCase(),name.toLowerCase()];
+
+all.forEach(value=>{
+const item=document.createElement("div");
+item.className="result";
+const span=document.createElement("span");
+span.textContent=value;
+const btn=document.createElement("button");
+btn.textContent="نسخ";
+btn.onclick=()=>{
+const area=document.createElement("textarea");
+area.value=value;
+document.body.appendChild(area);
+area.select();
+try{
+document.execCommand("copy");
+btn.textContent="تم النسخ ✓";
+}catch(e){
+btn.textContent="انسخ يدوياً";
+}
+area.remove();
+};
+item.append(span,btn);
+results.appendChild(item);
+});
+});
+</script>
+</body>
+</html>
